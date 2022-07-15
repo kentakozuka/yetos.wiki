@@ -1,0 +1,146 @@
+## Clang
+
+`#@@range_begin` はなんだろうと思ったら [Re:View](https://github.com/kmuto/review)のようだ。
+
+### ポインタ
+
+- それが指し示す変数の全体の場所を示す
+
+#### ポインタ変数
+
+- 普通の変数と同様、メモリ上に配置
+- メモリサイズはCPUによって決まる。最近のCPUでは4バイトが多い。
+- 実行時、ポインタ変数の実体はアドレスの値が入るだけ。
+- コンパイル時は以下の情報も含む
+  - 領域の大きさ
+  - それが指し示すものの型
+
+| コンパイル時 | 実行時 |
+| --- | --- |
+| アドレス, 領域のサイズ, 実体の型 | アドレス |
+
+#### ポインタとアセンブリ言語
+
+```c
+void foo() {
+  int i = 42;
+  int* p = &i;
+  int r1 = *p;
+  *p = 1;
+  int r2 = i;
+  uintptr_t addr = reinterpret_cast<uintptr_t>(p);
+  int* q = reinterpret_cast<int*>(addr);
+}
+```
+
+```asm
+_Z3foov:
+  push rbp
+  mov rbp, rsp
+
+  ; int i = 42;
+  mov dword ptr [rbp - 4], 42
+
+  ; int* p = &i;
+  lea rax, [rbp -4]
+  mov qword ptr [rbp - 16], rax
+
+  ; int r1 = *p;
+  mov rax, qword ptr [rbp - 16]
+  mov ecx, dword ptr [rax]
+  mov dword ptr [rbp - 20], ecx
+
+  ; *p = 1;
+  mov rax, qword ptr [rbp - 16]
+  mov dword ptr [rax], 1
+
+  ; int r2 = i;
+  mov ecx, dword ptr [rbp -4]
+  mov dword ptr [rbp - 24], ecx
+
+  ; uintptr_t addr = reinterpret_cast<uintptr_t>(p);
+  mov rax, qword ptr [rbp - 16]
+  mov qword ptr [rpb - 32], rax
+
+  ; int* q = reinterpret_cast<int*>(addr);
+  mov rax, qword ptr [rbp - 32]
+  mov qword ptr [rbp - 40], rax
+
+  pop rbp
+  ret
+```
+
+```asm
+_Z3foov:
+  push rbp
+  mov rbp, rsp
+```
+
+<img width="333" alt="Screen Shot 2022-07-13 at 12 26 08" src="https://user-images.githubusercontent.com/16733673/178644356-66416fa2-4c85-4557-b409-f50736235682.png">
+
+```asm
+  ; int i = 42;
+  mov dword ptr [rbp - 4], 42
+```
+
+- メモリアドレス `[rbp - 4]`(変数 `i`) に `42` を書き込む
+- `[xxx]` をアドレス `xxx` へのメモリアクセス（インテル記法）
+- `dword` はメモリアドレスが4バイトを示す
+- ptrは `[]` がメモリアクセスだと明示する
+
+```asm
+  ; int* p = &i;
+  lea rax, [rbp -4]
+  mov qword ptr [rbp - 16], rax
+```
+
+- `rax = rbp -4`
+- メモリアドレス `[rbp - 16]`(変数 `p`) に `rax` を書き込む
+- `qword` はメモリアドレスが8バイトを示す
+
+```asm
+  ; int r1 = *p;
+  mov rax, qword ptr [rbp - 16]
+  mov ecx, dword ptr [rax]
+  mov dword ptr [rbp - 20], ecx
+```
+
+- p(`[rbp - 16]`)が指す先の値を読み、`rax`に書き込む
+- `rax` が指すメモリ領域から4バイトを読み込み、ecxに書き込む
+- `ecx` から `r1`(`[rbp - 20]`)に書き込む
+
+```asm
+  ; *p = 1;
+  mov rax, qword ptr [rbp - 16]
+  mov dword ptr [rax], 1
+```
+
+```asm
+  ; int r2 = i;
+  mov ecx, dword ptr [rbp -4]
+  mov dword ptr [rbp - 24], ecx
+```
+
+```asm
+  ; uintptr_t addr = reinterpret_cast<uintptr_t>(p);
+  mov rax, qword ptr [rbp - 16]
+  mov qword ptr [rpb - 32], rax
+```
+
+```asm
+  ; int* q = reinterpret_cast<int*>(addr);
+  mov rax, qword ptr [rbp - 32]
+  mov qword ptr [rbp - 40], rax
+```
+
+```asm
+  pop rbp
+  ret
+```
+| 命令 | 説明 | 備考 |
+| --- | --- | --- |
+| `mov a, b` | `b` から `a` に値をコピー ||
+| `lea a, [b - c]` | メモリアドレスを計算した結果をレジスタに書き込む。`a = b - c`. | Load Effective Address | 
+
+- ポインタ変数と普通の変数に違いはなく、どちらも `mov` 命令で読み書きするだけ
+- `[]` を使ったメモリアクセスを2回やるか、1回やるかの違い

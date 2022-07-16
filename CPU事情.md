@@ -33,11 +33,19 @@ SoCとは、ある装置やシステムの動作に必要な機能のすべて�
 
 チップの配置・接続の方法により、チップを縦に重ねて配置するスタック型、横に並べて配置する平置き型、パッケージ同士を重ねるPoP（Package on Package）型などの種類がある。これに対し、一つのチップに様々な機能を統合したSoCに比べ、機能が同じなら性能や消費電力では劣るが、個々のチップの開発・製造は別に行われるため、開発期間やコストでは有利で、CPUとメモリなど構造や製造プロセスが大きく異なるチップ同士も比較的容易に組み合わせられる。
 
+## ファブレス・ファウンドリ
+
+- ファブレス企業は、製品の企画・設計・マーケティング・販売などの機能に特化しており、製品の生産は他社に委託します。主なファブレス企業として、Qualcomm・Broadcom・NVIDIA・MediaTek・AMDなどが挙げられます。
+- ファウンドリは生産機能のみに特化したメーカーやビジネスモデルのことを指します。主な企業としては、TSMC、サムスン電子、UMC、GlobalFoundriesなど
+- ファブレス企業はファウンドリ企業に自社製品の生産を委託し、ファウンドリ企業は生産した製品をファブレス企業に納品するという仕組み。
+
+
 ## Apple Silicon
 
 Apple Silicon というのは、Apple 社が開発した ARM の System on a Chip ( SoC ) と System in a Package ( SiP ) の総称です。
 
 ## 参考
 
+https://go.orixrentec.jp/rentecinsight/it/article-178
 https://e-words.jp
 https://zenn.dev/suzuki_hoge/books/2021-07-m1-mac-4ede8ceb81e13aef10cf/viewer/1-cpu-and-is

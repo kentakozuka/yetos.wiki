@@ -31,4 +31,4 @@ CPUはあくまでも、レジスタの値を参照して機械語を1つずつ�
 
 ## レジスタ
 
-[[主なx64レジスタまとめ](https://tryunoo.hatenablog.com/entry/2017/10/15/220724)](https://tryunoo.hatenablog.com/entry/2017/10/15/220724)
+[主なx64レジスタまとめ](https://tryunoo.hatenablog.com/entry/2017/10/15/220724)

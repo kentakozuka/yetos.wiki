@@ -14,36 +14,6 @@ binary fileとCのhello worldできた
 QEMU, XQuartzとかブラックボックスすぎるな。。。
 okbook見てみるか
 
-## BIOS
-
-- Basic Input/Output System
-- マザーボードの ROM に組み込まれているプログラム
-
-```mermaid
-graph TB;
-  OS---Loader
-  Loader---BIOS
-  BIOS---Firmware
-  Firmware---Hardware
-```
-
-- Legacy BIOS
-- UEFI BIOS
-
-### Legacy BIOS
-
-- 昔のBIOS
-
-### UEFI
-
-- Unified Extensible Firmware Interface
-- OSとファームウェア間のインタフェースの仕様
-- UEFI ブートマネージャが FAT ファイルシステムでフォーマットされた EFI System Partition (ESP) に存在する UEFI アプリケーション (この場合特に UEFI OS ローダ) を実行する
-
-```sh
-Number  Start   End     Size    File system  Name                   Flags
- 1      1049kB  274MB   273MB   fat32        EFI system partition   boot, esp
-```
 
 ### QEMU
 

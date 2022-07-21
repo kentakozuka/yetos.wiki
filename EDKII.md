@@ -23,3 +23,10 @@ AppPkg/
 ```
 
 どこかのタイミングで `edk2/MdePkg/Include/` を標準ヘッダにする処理が実行されている。どこかわからん。
+
+## OVFM
+
+- EDK IIの中にあるQEMU用の firmware
+- これを使うことでUEFIアプリケーションをQEMU上で実行、デバッグすることができる
+- OVMFの中にはLoadLinxLibと呼ばれるLinux Kernelローダーが存在してこれを使うことでLegacy BIOSの時と同じように-kernel, -append, -initrdオプションを用いてKernelを直に起動することができる
+- Grub2やらのUEFI対応ブートローダーの設定をしなくてもKernelが起動できる

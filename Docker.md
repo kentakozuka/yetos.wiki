@@ -1,0 +1,1 @@
+`mcr.microsoft.com/vscode/devcontainers/base:ubuntu-20.0` がarm64に対応していない

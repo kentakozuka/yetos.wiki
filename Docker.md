@@ -9,6 +9,16 @@
 
 buildxプラグインを入れる
 
+```sh
+ARCH=arm64
+VERSION=v0.8.2
+curl -LO https://github.com/docker/buildx/releases/download/${VERSION}/buildx-${VERSION}.darwin-${ARCH}
+mkdir -p ~/.docker/cli-plugins
+mv buildx-${VERSION}.darwin-${ARCH} ~/.docker/cli-plugins/docker-buildx
+chmod +x ~/.docker/cli-plugins/docker-buildx
+docker buildx version
+```
+
 対応していないイメージ
 
 ```sh
@@ -19,16 +29,6 @@ Digest:    sha256:28cb2c516dae6b207792300121c6ab7d93680243a96edebf30d92cf4a94334
 ```
 
 対応しているイメージ
-
-```sh
-ARCH=arm64
-VERSION=v0.8.2
-curl -LO https://github.com/docker/buildx/releases/download/${VERSION}/buildx-${VERSION}.darwin-${ARCH}
-mkdir -p ~/.docker/cli-plugins
-mv buildx-${VERSION}.darwin-${ARCH} ~/.docker/cli-plugins/docker-buildx
-chmod +x ~/.docker/cli-plugins/docker-buildx
-docker buildx version
-```
 
 ```sh
 docker buildx imagetools inspect mcr.microsoft.com/vscode/devcontainers/base:dev-hirsute

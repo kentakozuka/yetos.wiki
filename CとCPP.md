@@ -203,3 +203,8 @@ UNIXというOSを開発するために作られた。（実際はCよりUNIXの
 - 1969年ごろ: Ken ThompsonがB言語を開発
 - 1971年: Dennis RitchieがBを改良してNB(New B)を開発。後のC言語。
 - 1973年: Ken ThompsonがUNIXをほぼすべてをCで書き直す
+- 1978年: K&R本の初版発行。
+- 1988年: ANSI C準拠の K&R本発行
+- 1989年: ANSI C が採択
+- 1990年: ANSI C が ISO の規格に採択(ISO-IEC 9899:1990)
+- 1993年: ANSI C が JIS の規格に採択(JIS X3010:1993)

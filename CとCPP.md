@@ -23,6 +23,37 @@
 
 > 新・標準プログラマーズライブラリ C言語 ポインタ完全制
 
+
+### Cの型モデル
+
+`int (*foo[10])(int a);`は「foo is array[10] of pointer to function(int a) returning int」において、
+- "int" は 基本型（basic type）
+- それ以外は派生型（derived type）
+
+#### 派生型
+
+3種類
+
+- ポインタ
+- 配列
+- 関数
+
+##### ポインタ型派生
+
+- サイズは派生元の型のサイズ
+
+##### 配列型派生
+
+- Cでは多次元配列は配列の配列
+- サイズは派生元の型のサイズ
+
+<img width="750" alt="Screen Shot 2022-07-25 at 16 02 59" src="https://user-images.githubusercontent.com/16733673/180717713-5c18d050-9356-4c58-a55b-0a9597927c90.png">
+
+##### 関数型派生
+
+- 関数型からはポインタ型以外は派生できない
+- 配列型から関数型を派生できない
+
 ### 演算子
 
 - operator

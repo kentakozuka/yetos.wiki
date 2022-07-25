@@ -19,6 +19,8 @@
 | `int foo(int a);` | foo is function(int a) returning int. |
 | `int (*foo)(int a);` | foo is pointer to function(int a) returning int. |
 
+> 新・標準プログラマーズライブラリ C言語 ポインタ完全制
+
 ### 演算子
 
 - operator

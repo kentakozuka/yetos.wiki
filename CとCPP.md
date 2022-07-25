@@ -69,6 +69,7 @@ for (i = 0; i < max; i++) {
 for (p = &arr[0]; p != &arr[max]; p++) {
   // do something with arr[p]
 }
+```
 
 ループ内にポインタ演算は発生しない発生する
 

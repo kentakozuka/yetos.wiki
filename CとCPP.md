@@ -1,6 +1,6 @@
 ## Clang
 
-### 宣言の読み方
+### 宣言／型名の読み方
 
 1. 識別子（変数名または関数名）からスタート
 2. 識別子に近いほうから優先順位に従って派生型を解釈する。優先順位は次の順；
@@ -9,15 +9,17 @@
   - ポインタの`*`
 3. 型指定子（左端にある `int`, `double`など）を解釈する
 
-| Code | English |
-| --- | --- |
-| `int foo;` | foo is int. |
-| `int foo[3];` | foo is array[3] of int. |
-| `int foo[3][4];` | foo is array[10] of array[4] of int. |
-| `int *foo[3];` | foo is array[3] of pointer to int. |
-| `int (*foo)[3];` | foo is pointer to array[3] of int. |
-| `int foo(int a);` | foo is function(int a) returning int. |
-| `int (*foo)(int a);` | foo is pointer to function(int a) returning int. |
+> 型名は識別子の宣言から識別子を取り除く
+
+| Declaration of identifier | English | Declaration of type | English |
+| --- | --- | --- | --- |
+| `int foo;` | foo is int. | `int` | type of int |
+| `int foo[3];` | foo is array[3] of int. |||
+| `int foo[3][4];` | foo is array[10] of array[4] of int. |||
+| `int *foo[3];` | foo is array[3] of pointer to int. |||
+| `int (*foo)[3];` | foo is pointer to array[3] of int. | `int (*)[3];` | type of pointer to array[3] of int. |
+| `int foo(int a);` | foo is function(int a) returning int. |||
+| `int (*foo)(int a);` | foo is pointer to function(int a) returning int. | `int (*)(int a);` | type of pointer to function(int a) returning int. |
 
 > 新・標準プログラマーズライブラリ C言語 ポインタ完全制
 

@@ -57,6 +57,8 @@ ai = arr[i];
 
 <details><summary>ポインタを使う方が配列をイテレートする速度が早い理由</summary>
 
+> 現在ではコンパイラが最適化を行うため、差がでることはまずない
+
 ```c
 for (i = 0; i < max; i++) {
   // do something with arr[i]

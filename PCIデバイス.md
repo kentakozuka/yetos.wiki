@@ -1,5 +1,17 @@
 ## PCIバスドライバ
 
+![mermaid-diagram-2022-07-28-075705](https://user-images.githubusercontent.com/16733673/181386489-c7404b9b-986d-428a-bf10-d8f17302c1ab.svg)
+
+<details><summary>サンプルコード</summary><div>
+
+```mermaid
+graph TD
+    host[Host Driver<br/>OS] ---|xHCI| pci(PCI pass driver<br/>PCI Bus)
+    pci --> usb[Target Driver<br/>USB Device]
+```
+
+</div></details>
+
 ### PCI
 
 - Peripheral Component Interconnect
@@ -10,8 +22,10 @@
 
 大まかに2つの種類がある
 
-- ターゲットドライバ: 個々のUSB機器に搭載する
-- ホストドライバ: USBを使用するコンピュータ（USBホスト）に搭載する。OSの一部
+| 種類 | 説明 |
+| --- | --- |
+| ターゲットドライバ | 個々のUSB機器に搭載する |
+| ホストドライバ | USBを使用するコンピュータ（USBホスト）に搭載する。OSの一部 |
 
 ### ホストドライバ
 

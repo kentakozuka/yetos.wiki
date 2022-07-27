@@ -1,2 +1,0 @@
-- Peripheral Component Interconnect
-- PCのプロセッサと周辺機器との間の通信を行うためのバスアーキテクチャ

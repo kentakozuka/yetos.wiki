@@ -1,3 +1,11 @@
+## BIOSの歴史
+
+### Legacy BIOS
+
+[新世代BIOS "UEFI" の構造と実装](https://ipsj.ixsq.nii.ac.jp/ej/?action=repository_action_common_download&item_id=62936&item_no=1&attribute_id=1&file_no=1)
+
+<img width="332" alt="Screen Shot 2022-08-01 at 8 55 44" src="https://user-images.githubusercontent.com/16733673/182050704-b32c83d6-7f49-46ab-825f-078e83ff4f72.png">
+
 ## BIOS
 
 - Basic Input/Output System
